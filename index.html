@@ -2,148 +2,527 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎬 TÓTH: AZ AI ÁRNYÉKÁBAN | Premier</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
-:root{--teal:#0098ba;--pink:#e32185;--purple:#6e2b69;--light:#f0f9fa}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#080b12;color:#f7f9fc;font-family:Montserrat,Arial,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:42px 42px;z-index:0}
-.aurora{position:absolute;inset:-20% -10% auto;height:780px;background:radial-gradient(ellipse at 20% 20%,#0098ba44,transparent 48%),radial-gradient(ellipse at 80% 25%,#e3218533,transparent 42%),radial-gradient(ellipse at 50% 80%,#6e2b6944,transparent 50%);filter:blur(30px);z-index:0}
-main{position:relative;z-index:1}
-nav{max-width:1100px;margin:auto;padding:28px 26px;display:flex;justify-content:space-between;align-items:center;color:#aab5c4;font-size:11px;letter-spacing:3px;text-transform:uppercase}
-.logo{font-weight:900;color:#fff;letter-spacing:4px}.logo span{color:var(--teal)}
-.hero{min-height:calc(100vh - 75px);display:flex;align-items:center;justify-content:center;text-align:center;padding:55px 22px 90px;position:relative}
-.hero-inner{max-width:920px}
-.eyebrow{font-size:11px;letter-spacing:5px;color:#77d9e9;text-transform:uppercase;font-weight:800}
-h1{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(48px,9vw,112px);line-height:.92;letter-spacing:-3px;margin:25px 0 18px;text-shadow:0 10px 50px #0098ba35}
-h1 span{display:block;color:transparent;-webkit-text-stroke:1px #e32185;background:linear-gradient(90deg,#ff8ac7,#e32185,#a77bff);background-clip:text;-webkit-background-clip:text}
-.subtitle{font-size:clamp(13px,2vw,17px);color:#b7c2d1;letter-spacing:2px;text-transform:uppercase}
-.rule{height:1px;width:150px;margin:30px auto;background:linear-gradient(90deg,transparent,var(--teal),var(--pink),transparent)}
-.tagline{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#dce5ef;font-size:clamp(17px,2.6vw,23px);margin:0 auto 35px}
-.poster{width:min(680px,90vw);margin:38px auto 0;padding:20px;border:1px solid #ffffff24;background:linear-gradient(135deg,#101b2aee,#15101eee);box-shadow:0 25px 100px #0009,0 0 60px #0098ba18;position:relative;overflow:hidden}
-.poster:before,.poster:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #0098ba44;border-radius:50%;top:-140px;left:-80px}
-.poster:after{width:300px;height:300px;top:auto;left:auto;bottom:-210px;right:-110px;border-color:#e3218544}
-.poster-top{font-size:10px;letter-spacing:4px;color:#8b9aaa;text-transform:uppercase}
-.poster-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(25px,5vw,44px);font-weight:900;margin:14px 0 8px}
-.poster-title em{font-style:normal;color:var(--pink)}
-.poster-copy{font-size:11px;line-height:1.8;color:#aab7c7;letter-spacing:1px}
-.countdown-wrap{margin:28px auto 10px}.countdown-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#8dddeb;margin-bottom:13px;font-weight:800}.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.countdown div{min-width:82px;padding:13px 12px;border:1px solid #ffffff25;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:0 8px 30px #0005}.countdown strong{display:block;font-size:clamp(25px,5vw,38px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums}.countdown span{display:block;margin-top:4px;font-size:9px;letter-spacing:2px;color:#8fa0b4}.meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
-.pill{border:1px solid #ffffff24;background:#ffffff08;padding:12px 17px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.pill strong{color:#fff}
-.cta{display:inline-flex;align-items:center;gap:12px;padding:17px 27px;border:0;border-radius:3px;background:linear-gradient(100deg,var(--teal),var(--purple),var(--pink));color:#fff;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 40px #0098ba33;transition:.25s}
-.cta:hover{transform:translateY(-3px);box-shadow:0 18px 55px #e3218544}
-.note{font-size:10px;color:#738194;letter-spacing:1.5px;margin-top:15px}
-section{max-width:900px;margin:0 auto;padding:55px 24px}
-.section-label{color:#66cfe0;font-size:10px;letter-spacing:4px;text-transform:uppercase;font-weight:800}
-h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(27px,5vw,42px);margin:12px 0 20px}
-.synopsis{color:#b7c2d1;line-height:1.9;font-size:14px;max-width:760px}
-.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
-.person{padding:18px 12px;border:1px solid #ffffff18;background:linear-gradient(145deg,#ffffff0b,#ffffff03);text-align:center}
-.person b{display:block;font-size:13px;margin-bottom:6px}.person small{color:#8190a3;font-size:10px;letter-spacing:1px}
-.final{border-top:1px solid #ffffff14;text-align:center;padding:50px 20px 60px;color:#7f8da0;font-size:10px;letter-spacing:3px;text-transform:uppercase}
-.final strong{display:block;color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:25px;letter-spacing:1px;margin-bottom:12px}
-#reveal{display:none;position:fixed;inset:0;background:#03050a;z-index:5;align-items:center;justify-content:center;text-align:center;padding:25px}
-#reveal.show{display:flex;animation:fade .8s ease}
-.reveal-box{max-width:700px}
-.reveal-box .studio{font-size:11px;letter-spacing:6px;color:#7bd9e7}
-.reveal-box h2{font-size:clamp(42px,9vw,88px);line-height:.95;margin:25px 0}
-.reveal-box p{color:#aab7c7;letter-spacing:2px;font-size:12px}
-.close{margin-top:30px;background:transparent;border:1px solid #ffffff55;color:white;padding:12px 20px;cursor:pointer;letter-spacing:2px}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media(max-width:600px){nav{padding:20px 16px}.cast{grid-template-columns:repeat(2,1fr)}.poster{padding:17px}.meta{gap:8px}.pill{padding:10px 12px}.countdown{gap:6px}.countdown div{min-width:68px;padding:10px 8px}}
-</style>
-</head>
-<body>
-<div class="aurora"></div>
-<main>
-<nav><div class="logo">CREA<span>SCOLA</span> PICTURES</div><div>Hivatalos filmpremier</div></nav>
-<header class="hero">
- <div class="hero-inner">
-  <div class="eyebrow">Egy történet. Egy legenda. Rengeteg AI.</div>
-  <h1>🎬 TÓTH<span>AZ AI ÁRNYÉKÁBAN</span></h1>
-  <div class="subtitle">A film, amelyet talán nem kellett volna legenerálni.</div>
-  <div class="rule"></div>
-  <p class="tagline">„Minden nagy történet egyetlen prompttal kezdődik.”</p>
-  <div class="poster">
-   <div class="poster-top">Creascola Pictures bemutatja</div>
-   <div class="poster-title">🎬 TÓTH: <em>AZ AI ÁRNYÉKÁBAN</em></div>
-   <div class="poster-copy">A CreaCodex felemelkedése • A mínusz 10 pontok kora • Az AI határtalan lehetőségei</div>
-  </div>
-  <div class="countdown-wrap">
-   <div class="countdown-label">A premier kezdetéig</div>
-   <div id="countdown" class="countdown" aria-live="polite">
-    <div><strong id="days">00</strong><span>NAP</span></div>
-    <div><strong id="hours">00</strong><span>ÓRA</span></div>
-    <div><strong id="minutes">00</strong><span>PERC</span></div>
-    <div><strong id="seconds">00</strong><span>MÁSODPERC</span></div>
-   </div>
-  </div>
-  <div class="meta">
-   <div class="pill">📅 <strong>SZOMBAT</strong></div>
-   <div class="pill">⏰ <strong>11:00</strong></div>
-   <div class="pill">🎬 <strong>NAGY PREMIER</strong></div>
-  </div>
-  <button class="cta" onclick="document.getElementById('reveal').classList.add('show')">▶ &nbsp; Premier hangulat bekapcsolása</button>
-  <div class="note">A belépéshez popcorn ajánlott. A CreaCodex használata nem kötelező.</div>
- </div>
-</header>
-<section>
- <div class="section-label">A történet</div>
- <h2>Egy rendszer. Egy vízió. Végtelen mínuszpont.</h2>
- <p class="synopsis">Amikor a jól működő CreaCredit helyét átveszi a rejtélyes CreaCodex, a Creascola falai között új korszak kezdődik. A háttérben AI-generált projektek, legendásnak szánt digitális fejlesztések és egyre különösebb döntések formálják az eseményeket. A történet középpontjában Tóth áll – és a kérdés, amely mindent megváltoztathat: ki írta valójában a kódot?</p>
- <div class="cast">
-  <div class="person"><b>TÓTH</b><small>A KÓDOLATLAN LEGENDA</small></div>
-  <div class="person"><b>KELE</b><small>A TITOKZATOS TÁRS</small></div>
-  <div class="person"><b>ZSOLTI BÁ</b><small>A NAGY ÖTLETGAZDA</small></div>
-  <div class="person"><b>AZ AI</b><small>A NÉVTELEN ALKOTÓ</small></div>
- </div>
-</section>
-<footer class="final"><strong>Szombat • 11:00</strong>Ott találkozunk. A vászon készen áll.</footer>
-</main>
-<div id="reveal">
- <div class="reveal-box">
-  <div class="studio">CREASCOLA PICTURES • EXCLUSIVE PREMIERE</div>
-  <h2>🎬 TÓTH:<br><span style="color:#e32185">AZ AI ÁRNYÉKÁBAN</span></h2>
-  <p>EZEN A SZOMBATON • 11:00</p>
-  <button class="close" onclick="document.getElementById('reveal').classList.remove('show')">VISSZA A PREMIEROLDALRA</button>
- </div>
-</div>
-
-<script>
-(() => {
-  // A premier időpontja: 2026. november 28., szombat, 11:00 (a látogató helyi időzónája szerint).
-  const premiere = new Date(2026, 10, 28, 11, 0, 0);
-  const parts = {
-    days: document.getElementById('days'),
-    hours: document.getElementById('hours'),
-    minutes: document.getElementById('minutes'),
-    seconds: document.getElementById('seconds')
-  };
-
-  function updateCountdown() {
-    const remaining = premiere.getTime() - Date.now();
-
-    if (remaining <= 0) {
-      document.getElementById('countdown').innerHTML =
-        '<div style="font-size:15px;letter-spacing:2px;padding:18px">A PREMIER ELKEZDŐDÖTT</div>';
-      window.location.href = '/movie.html';
-      return;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A következő tanév — Premier Visszaszámláló</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(ellipse at top, #1f171b 0%, #090708 65%, #000 100%);
+      color: #f3e7cf;
+      font-family: Georgia, "Times New Roman", serif;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
     }
 
-    const totalSeconds = Math.floor(remaining / 1000);
-    parts.days.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
-    parts.hours.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
-    parts.minutes.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-    parts.seconds.textContent = String(totalSeconds % 60).padStart(2, '0');
-  }
+    body.shake {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
 
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-})();
-</script>
+    @keyframes screenShake {
+      10%, 90% { transform: translate3d(-4px, 2px, 0); }
+      20%, 80% { transform: translate3d(6px, -3px, 0); }
+      30%, 50%, 70% { transform: translate3d(-8px, 4px, 0); }
+      40%, 60% { transform: translate3d(8px, -2px, 0); }
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .spotlight {
+      position: fixed;
+      top: -20%;
+      width: 60vw;
+      height: 140vh;
+      background: radial-gradient(ellipse at top, rgba(201, 169, 106, 0.14), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: sway 10s ease-in-out infinite alternate;
+    }
+    .spotlight.left { left: -15%; transform-origin: top center; }
+    .spotlight.right { right: -15%; transform-origin: top center; animation-direction: alternate-reverse; animation-duration: 12s; }
+
+    @keyframes sway {
+      from { transform: rotate(-12deg); }
+      to { transform: rotate(12deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .presenter {
+      color: #c9a96a;
+      font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+      letter-spacing: 0.55em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px #000;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fff6e0;
+      text-shadow: 0 0 30px rgba(201, 169, 106, 0.45), 0 4px 12px #000;
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      color: #c9a96a;
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      opacity: 0.9;
+    }
+
+    #countdown {
+      display: flex;
+      justify-content: center;
+      gap: clamp(10px, 2.5vw, 28px);
+      flex-wrap: wrap;
+    }
+
+    .unit {
+      background: rgba(15, 11, 12, 0.78);
+      border: 1px solid rgba(201, 169, 106, 0.45);
+      border-radius: 12px;
+      padding: clamp(14px, 2.5vw, 26px) clamp(18px, 3vw, 34px);
+      min-width: clamp(82px, 14vw, 140px);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(201, 169, 106, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .unit .num {
+      display: block;
+      font-size: clamp(2rem, 5.5vw, 4.2rem);
+      font-weight: bold;
+      color: #fff6e0;
+      line-height: 1.05;
+      text-shadow: 0 0 18px rgba(201, 169, 106, 0.35);
+    }
+
+    .unit .label {
+      display: block;
+      margin-top: 8px;
+      font-size: clamp(0.65rem, 1.2vw, 0.85rem);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #c9a96a;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 18px;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: rgba(201, 169, 106, 0.55);
+      z-index: 2;
+      font-family: sans-serif;
+    }
+
+    #ceremony {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: radial-gradient(circle at center, rgba(65, 45, 20, 0.96) 0%, #090604 65%, #000 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #ceremony.active { display: flex; }
+
+    #godrays {
+      position: absolute;
+      width: 220vmax;
+      height: 220vmax;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(201, 169, 106, 0.14) 0deg 8deg,
+        transparent 8deg 20deg
+      );
+      opacity: 0.35;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      animation: spinRays 24s linear infinite;
+      pointer-events: none;
+    }
+    #ceremony.finale #godrays {
+      opacity: 0.95;
+      animation-duration: 7s;
+    }
+
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #ceremony-ring {
+      width: min(68vw, 68vh, 540px);
+      height: min(68vw, 68vh, 540px);
+      border: 6px double #e5c37d;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 110px rgba(201, 169, 106, 0.75),
+        0 0 220px rgba(242, 177, 52, 0.35),
+        inset 0 0 80px rgba(201, 169, 106, 0.35);
+      position: relative;
+      z-index: 2;
+      background: radial-gradient(circle, rgba(30, 20, 10, 0.65), rgba(0, 0, 0, 0.85));
+      transition: transform 0.6s cubic-bezier(.16,1,.3,1), box-shadow 0.6s ease;
+    }
+
+    #ceremony-ring::before {
+      content: "";
+      position: absolute;
+      inset: -22px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 246, 224, 0.45);
+      animation: spinReverse 14s linear infinite;
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    #ceremony.finale #ceremony-ring {
+      transform: scale(1.14);
+      border-color: #fff6e0;
+      box-shadow:
+        0 0 160px rgba(255, 225, 140, 0.95),
+        0 0 320px rgba(242, 177, 52, 0.65),
+        inset 0 0 110px rgba(255, 246, 224, 0.5);
+    }
+
+    #ceremony-num {
+      font-size: min(30vw, 30vh, 17rem);
+      font-weight: bold;
+      color: #fff8e7;
+      line-height: 1;
+      text-shadow:
+        0 0 35px #f2b134,
+        0 0 85px #c9a96a,
+        0 10px 30px #000;
+      z-index: 3;
+    }
+
+    #ceremony-num.pop {
+      animation: grandPop 0.92s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    @keyframes grandPop {
+      0% { transform: scale(2.8); opacity: 0; filter: blur(8px); }
+      22% { transform: scale(0.92); opacity: 1; filter: blur(0); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); opacity: 0.96; }
+    }
+
+    #ceremony-text {
+      margin-top: clamp(1.5rem, 4vh, 3rem);
+      font-size: clamp(1.6rem, 5.2vw, 4.2rem);
+      font-weight: bold;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #ffe7b0;
+      text-shadow:
+        0 0 30px rgba(242, 177, 52, 0.85),
+        0 0 70px rgba(201, 169, 106, 0.55),
+        0 6px 20px #000;
+      padding: 0 1.5rem;
+      z-index: 3;
+      transition: transform 0.5s ease, color 0.5s ease;
+    }
+
+    #ceremony.finale #ceremony-text {
+      color: #ffffff;
+      transform: scale(1.08);
+      letter-spacing: 0.22em;
+      text-shadow:
+        0 0 40px #fff6d8,
+        0 0 95px #f2b134,
+        0 8px 28px #000;
+    }
+
+    #flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #ffffff 0%, #fff1be 55%, #e5b85c 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+    }
+    #flash.boom {
+      animation: grandFlash 2.2s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes grandFlash {
+      0% { opacity: 1; }
+      20% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="spotlight left"></div>
+  <div class="spotlight right"></div>
+
+  <div class="container">
+    <div class="presenter">Bemutatjuk</div>
+    <h1>A következő tanév</h1>
+    <div class="subtitle">Hivatalos Premier • December 28. 10:00</div>
+
+    <div id="countdown">
+      <div class="unit"><span class="num" id="d">00</span><span class="label">Nap</span></div>
+      <div class="unit"><span class="num" id="h">00</span><span class="label">Óra</span></div>
+      <div class="unit"><span class="num" id="m">00</span><span class="label">Perc</span></div>
+      <div class="unit"><span class="num" id="s">00</span><span class="label">Másodperc</span></div>
+    </div>
+  </div>
+
+  <div class="hint">Kattints bárhová a hanghoz</div>
+
+  <div id="ceremony">
+    <div id="godrays"></div>
+    <div id="ceremony-ring">
+      <div id="ceremony-num">10</div>
+    </div>
+    <div id="ceremony-text">Készülj a premierre</div>
+  </div>
+
+  <div id="flash"></div>
+  <canvas id="fx"></canvas>
+
+  <script>
+    const targetTime = new Date(2026, 11, 28, 10, 0, 0).getTime();
+    let ceremonyStarted = false;
+    let lastSecondShown = -1;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+    window.addEventListener('click', initAudio);
+    window.addEventListener('keydown', initAudio);
+
+    function playTone(freq, duration, volume = 0.18, type = 'triangle', delay = 0) {
+      if (!audioCtx) return;
+      const start = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playGrandFanfare() {
+      playTone(65.41, 2.4, 0.35, 'sine', 0);
+      playTone(130.81, 2.2, 0.25, 'triangle', 0);
+      playTone(261.63, 1.4, 0.22, 'triangle', 0.08);
+      playTone(329.63, 1.4, 0.22, 'triangle', 0.18);
+      playTone(392.00, 1.6, 0.25, 'triangle', 0.28);
+      playTone(523.25, 2.2, 0.28, 'triangle', 0.42);
+      playTone(659.25, 2.4, 0.24, 'sine', 0.56);
+      playTone(783.99, 2.6, 0.26, 'sine', 0.70);
+      playTone(1046.50, 3.0, 0.30, 'sine', 0.85);
+    }
+
+    function triggerShake() {
+      document.body.classList.remove('shake');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake');
+    }
+
+    const canvas = document.getElementById('fx');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    const dust = [];
+    const confetti = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 80; i++) {
+      dust.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 2.6 + 0.6,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.3,
+        a: Math.random() * 0.75 + 0.2
+      });
+    }
+
+    function spawnConfettiBurst(count = 260, speedMult = 1.35) {
+      const colors = ['#ffd875', '#fff6e0', '#f2b134', '#c9a96a', '#ffffff', '#ffbe44'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (Math.random() * 14 + 3) * speedMult;
+        confetti.push({
+          x: W / 2 + (Math.random() - 0.5) * 90,
+          y: H / 2 + (Math.random() - 0.5) * 90,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 6,
+          size: Math.random() * 11 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.32
+        });
+      }
+    }
+
+    function drawFX() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of dust) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+        ctx.fillStyle = `rgba(201, 169, 106, ${p.a})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vx *= 0.99;
+        c.vy += 0.28;
+        c.rot += c.vrot;
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.65);
+        ctx.restore();
+      }
+      requestAnimationFrame(drawFX);
+    }
+    drawFX();
+
+    const elD = document.getElementById('d');
+    const elH = document.getElementById('h');
+    const elM = document.getElementById('m');
+    const elS = document.getElementById('s');
+    const elCeremony = document.getElementById('ceremony');
+    const elCNum = document.getElementById('ceremony-num');
+    const elCText = document.getElementById('ceremony-text');
+    const elFlash = document.getElementById('flash');
+
+    const pad = n => String(n).padStart(2, '0');
+
+    function finishCeremony() {
+      if (lastSecondShown === 0) return;
+      lastSecondShown = 0;
+
+      elCeremony.classList.add('finale');
+      triggerShake();
+
+      elFlash.classList.remove('boom');
+      void elFlash.offsetWidth;
+      elFlash.classList.add('boom');
+
+      elCNum.textContent = '★';
+      elCNum.classList.remove('pop');
+      void elCNum.offsetWidth;
+      elCNum.classList.add('pop');
+      elCText.textContent = 'A premier elkezdődött!';
+
+      spawnConfettiBurst(320, 1.5);
+      setTimeout(() => spawnConfettiBurst(200, 1.15), 450);
+      playGrandFanfare();
+
+      setTimeout(() => {
+        window.location.href = 'movie.html';
+      }, 3200);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        elD.textContent = elH.textContent = elM.textContent = elS.textContent = '00';
+        elCeremony.classList.add('active');
+        finishCeremony();
+        return;
+      }
+
+      const secTotal = Math.ceil(diff / 1000);
+      const d = Math.floor(secTotal / 86400);
+      const h = Math.floor((secTotal % 86400) / 3600);
+      const m = Math.floor((secTotal % 3600) / 60);
+      const s = secTotal % 60;
+
+      elD.textContent = pad(d);
+      elH.textContent = pad(h);
+      elM.textContent = pad(m);
+      elS.textContent = pad(s);
+
+      if (secTotal <= 10) {
+        if (!ceremonyStarted) {
+          ceremonyStarted = true;
+          elCeremony.classList.add('active');
+        }
+        if (secTotal !== lastSecondShown) {
+          lastSecondShown = secTotal;
+          elCNum.textContent = secTotal;
+          elCNum.classList.remove('pop');
+          void elCNum.offsetWidth;
+          elCNum.classList.add('pop');
+
+          if (secTotal <= 3) {
+            elCText.textContent = 'Indul a vetítés!';
+            triggerShake();
+            playTone(880, 0.42, 0.24, 'sawtooth');
+            playTone(110, 0.45, 0.28, 'sine');
+          } else {
+            elCText.textContent = 'Készülj a premierre';
+            playTone(440, 0.28, 0.16, 'triangle');
+          }
+        }
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 100);
+  </script>
 </body>
 </html>
